@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIARH – Sistema de Información para RRHH, Asistencia y Nómina v4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#EDF1F7;font-size:14px;color:#1A2535}
+
+/* ══════════════════ LOGIN ══════════════════ */
+.login-screen{display:flex;height:100vh;overflow:hidden}
+.login-left{width:44%;background:linear-gradient(160deg,#0A3566 0%,#125FAD 55%,#0D4F96 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;position:relative;overflow:hidden}
+.login-left::before{content:'';position:absolute;top:-100px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.04)}
+.login-left::after{content:'';position:absolute;bottom:-80px;left:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.04)}
+.login-brand{text-align:center;position:relative;z-index:1}
+.login-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:6px 18px;font-size:11px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px}
+.login-brand h1{font-size:52px;font-weight:700;color:#fff;letter-spacing:3px;line-height:1}
+.login-brand p{font-size:13px;color:rgba(255,255,255,.65);margin-top:12px;line-height:1.7;max-width:280px;text-align:center}
+.login-divider-line{width:40px;height:2px;background:rgba(255,255,255,.3);margin:24px auto}
+.login-features{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;width:100%;max-width:300px}
+.login-feat{display:flex;align-items:center;gap:12px}
+.feat-dot{width:8px;height:8px;border-radius:50%;background:#64B5F6;flex-shrink:0}
+.feat-text{font-size:12.5px;color:rgba(255,255,255,.8)}
+.login-right{flex:1;display:flex;align-items:center;justify-content:center;padding:48px;background:#F5F7FA}
+.login-box{width:100%;max-width:400px}
+.login-box h2{font-size:24px;font-weight:700;color:#0A3566;margin-bottom:4px}
+.login-box .login-sub{font-size:13px;color:#6B82A0;margin-bottom:32px}
+.lf-group{margin-bottom:16px}
+.lf-group label{display:block;font-size:11px;font-weight:700;color:#3A5070;margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.lf-group input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid #CDD6E0;background:#fff;font-size:14px;color:#1A2535;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.lf-group input:focus{border-color:#125FAD;box-shadow:0 0 0 3px rgba(18,95,173,.1)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.r-btn{padding:10px 8px;border-radius:9px;border:1.5px solid #CDD6E0;background:#fff;font-size:11.5px;font-weight:600;color:#6B82A0;cursor:pointer;text-align:center;transition:all .15s;font-family:'DM Sans',sans-serif}
+.r-btn:hover,.r-btn.sel{border-color:#125FAD;background:#E8F0FB;color:#125FAD}
+.login-btn-main{width:100%;padding:13px;border-radius:10px;background:#125FAD;color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif;letter-spacing:.3px}
+.login-btn-main:hover{background:#0A3566}
+.login-foot{text-align:center;font-size:11px;color:#9BAEC0;margin-top:20px;line-height:1.8}
+.lhr{border:none;border-top:1px solid #E2E8F0;margin:20px 0}
+
+/* ══════════════════ APP SHELL ══════════════════ */
+.app{display:none;height:100vh;overflow:hidden}
+.app.visible{display:flex}
+.sidebar{width:238px;min-width:238px;background:#0A3566;display:flex;flex-direction:column;overflow-y:auto}
+.sb-brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo{font-size:22px;font-weight:700;color:#E8F2FF;letter-spacing:1.5px}
+.sb-sub{font-size:10px;color:#7DAAD8;margin-top:3px;line-height:1.6}
+.nav-sec{padding:12px 0 2px}
+.nav-lbl{font-size:9.5px;color:#7DAAD8;padding:4px 18px 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}
+.nav-it{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;color:#A8C8E8;font-size:12.5px;border-left:3px solid transparent;transition:all .15s;user-select:none}
+.nav-it:hover{background:rgba(255,255,255,.07);color:#E8F2FF}
+.nav-it.active{background:rgba(255,255,255,.1);color:#E8F2FF;border-left-color:#64B5F6}
+.nav-ic{font-size:14px;flex-shrink:0;width:18px;text-align:center}
+.sb-foot{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;color:#7DAAD8;line-height:1.7}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#fff;border-bottom:1px solid #E2E8F0;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.tb-title{font-size:15px;font-weight:700;color:#0A3566}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-badge{font-size:11px;color:#6B82A0;background:#F0F4FA;padding:4px 10px;border-radius:20px;border:1px solid #DDE4EE}
+.user-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid #DDE4EE;border-radius:22px;background:#F7FAFC;cursor:pointer}
+.u-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#125FAD,#0A3566);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.u-nm{font-size:12px;font-weight:600;color:#2C4A6E}
+.logout-btn{font-size:11px;color:#C0392B;background:#FDEDEC;border:1px solid #F5B7B1;padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.logout-btn:hover{background:#FADBD8}
+.content{flex:1;overflow-y:auto;padding:22px 26px;background:#EDF1F7}
+.page{display:none}
+.page.active{display:block}
+.ph{margin-bottom:20px}
+.ph h2{font-size:18px;font-weight:700;color:#0A3566}
+.ph p{font-size:12px;color:#6B82A0;margin-top:4px}
+
+/* ══════════════════ COMPONENTS ══════════════════ */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:#fff;border-radius:12px;padding:16px 18px;border:1px solid #DDE4EE}
+.stat-lbl{font-size:11px;color:#6B82A0;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.stat-val{font-size:26px;font-weight:700;color:#0A3566}
+.stat-sub{font-size:11px;margin-top:4px;font-weight:600}
+.up{color:#1A7A4A}.dn{color:#B03A2E}.nt{color:#6B82A0}
+.card{background:#fff;border:1px solid #DDE4EE;border-radius:14px;padding:20px;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:700;color:#0A3566;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #EEF2F8;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:#F5F7FA}
+th{text-align:left;padding:9px 11px;font-weight:700;font-size:10.5px;color:#6B82A0;border-bottom:1.5px solid #DDE4EE;text-transform:uppercase;letter-spacing:.4px}
+td{padding:10px 11px;border-bottom:1px solid #F0F4F8;color:#1A2535;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#F8FAFC}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.bg{background:#E8F5EE;color:#1A7A4A}.bg::before{background:#27AE60}
+.bb{background:#EAF2FD;color:#1A5FAD}.bb::before{background:#2980B9}
+.ba{background:#FEF9E7;color:#9A7D0A}.ba::before{background:#F1C40F}
+.br{background:#FDEDEC;color:#B03A2E}.br::before{background:#E74C3C}
+.bgr{background:#F0F4F8;color:#566A7F}.bgr::before{background:#95A5A6}
+.bp{background:#F4ECF7;color:#7D3C98}.bp::before{background:#9B59B6}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid #CDD6E0;background:#fff;color:#2C4A6E;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn:hover{background:#F0F4F8;border-color:#A8BECC}
+.btn-p{background:#125FAD;color:#fff;border-color:#125FAD}
+.btn-p:hover{background:#0A3566;border-color:#0A3566}
+.btn-s{background:#1A7A4A;color:#fff;border-color:#1A7A4A}
+.btn-s:hover{background:#145A36}
+.btn-d{background:#B03A2E;color:#fff;border-color:#B03A2E}
+.btn-sm{padding:6px 11px;font-size:11px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.fs{margin-bottom:18px}
+.fs-title{font-size:11.5px;font-weight:700;color:#125FAD;text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;padding-bottom:8px;border-bottom:2px solid #EAF2FD;display:flex;align-items:center;gap:6px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:11px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:10.5px;font-weight:700;color:#3A5070;text-transform:uppercase;letter-spacing:.4px}
+.fg label .req{color:#B03A2E;margin-left:2px}
+.fg input,.fg select,.fg textarea{font-size:13px;padding:9px 12px;border-radius:9px;border:1.5px solid #CDD6E0;background:#fff;color:#1A2535;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#125FAD;box-shadow:0 0 0 3px rgba(18,95,173,.08)}
+.fg input[readonly]{background:#F5F7FA;color:#6B82A0}
+.fg textarea{resize:vertical;min-height:68px}
+.fg .hint{font-size:10px;color:#9BAEC0;margin-top:2px}
+.alert{border-radius:10px;padding:11px 15px;font-size:12px;font-weight:600;display:flex;align-items:flex-start;gap:9px;margin-bottom:14px}
+.al-i{background:#EAF2FD;color:#1A5FAD;border:1px solid #AED6F1}
+.al-w{background:#FEF9E7;color:#9A7D0A;border:1px solid #F7DC6F}
+.al-d{background:#FDEDEC;color:#B03A2E;border:1px solid #F1948A}
+.al-s{background:#E8F5EE;color:#1A7A4A;border:1px solid #82E0AA}
+.prog-bar{height:8px;border-radius:4px;background:#EEF2F8;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#125FAD,#5DADE2)}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#125FAD,#0A3566);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.emp-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F0F4F8}
+.emp-inf{flex:1}
+.emp-nm{font-size:13px;font-weight:600;color:#1A2535}
+.emp-rl{font-size:11px;color:#6B82A0}
+.lnk{color:#125FAD;cursor:pointer;font-size:11px;font-weight:700;text-decoration:underline}
+.timeline{padding-left:14px;border-left:2px solid #DDE4EE}
+.ti{position:relative;padding:0 0 14px 18px}
+.ti::before{content:'';position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#2980B9;border:2px solid #EDF1F7}
+.ti-d{font-size:10px;color:#9BAEC0;font-weight:600}
+.ti-t{font-size:12px;color:#1A2535;margin-top:2px}
+.chart-wrap{display:flex;align-items:flex-end;gap:8px;height:90px}
+.bar-w{display:flex;flex-direction:column;align-items:center;flex:1}
+.bar{width:100%;background:#AED6F1;border-radius:4px 4px 0 0;transition:.2s}
+.bar:hover{background:#2980B9}
+.bar-lbl{font-size:10px;color:#9BAEC0;margin-top:4px}
+.total-box{background:linear-gradient(135deg,#EAF2FD,#D6EAF8);border:1px solid #AED6F1;border-radius:12px;padding:16px 20px;margin-top:14px}
+.tb-lbl{font-size:11px;color:#1A5FAD;font-weight:700}
+.tb-amt{font-size:28px;font-weight:700;color:#0A3566;margin-top:4px}
+.tb-det{font-size:11px;color:#1A5FAD;margin-top:4px}
+.immut{background:#FDEDEC;border:1px solid #F1948A;border-radius:8px;padding:8px 12px;font-size:11px;color:#B03A2E;font-weight:700;margin-top:10px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ii label{font-size:10px;font-weight:700;color:#9BAEC0;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px}
+.ii span{font-size:13px;color:#1A2535;font-weight:500}
+.tab-row{display:flex;border-bottom:2px solid #DDE4EE;margin-bottom:18px;gap:0}
+.tab{padding:9px 17px;font-size:12px;font-weight:600;cursor:pointer;color:#6B82A0;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tab:hover{color:#125FAD}
+.tab.active{color:#125FAD;border-bottom-color:#125FAD}
+.tc{display:none}
+.tc.active{display:block}
+.stepper{display:flex;align-items:center;margin-bottom:22px}
+.step{display:flex;align-items:center;gap:7px;flex:1}
+.step-c{width:28px;height:28px;border-radius:50%;background:#DDE4EE;color:#6B82A0;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
+.step.active .step-c{background:#125FAD;color:#fff}
+.step.done .step-c{background:#1A7A4A;color:#fff}
+.step-lbl{font-size:11px;font-weight:600;color:#6B82A0;white-space:nowrap}
+.step.active .step-lbl{color:#125FAD}
+.step.done .step-lbl{color:#1A7A4A}
+.step-ln{flex:1;height:2px;background:#DDE4EE;margin:0 4px}
+.step-ln.done{background:#1A7A4A}
+.upload-small{border:1.5px dashed #B0C4D8;border-radius:10px;padding:14px;text-align:center;background:#F7FAFC;cursor:pointer;position:relative;transition:border-color .2s}
+.upload-small:hover{border-color:#125FAD;background:#EAF2FD}
+.upload-small input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-small .u-ic{font-size:22px;margin-bottom:4px}
+.upload-small .u-lb{font-size:11px;font-weight:700;color:#2C4A6E}
+.upload-small .u-ht{font-size:10px;color:#9BAEC0}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+.upload-zone{border:2px dashed #B0C4D8;border-radius:12px;padding:18px;text-align:center;background:#F7FAFC;cursor:pointer;transition:all .2s;position:relative;margin-top:12px}
+.upload-zone:hover{border-color:#125FAD;background:#EAF2FD}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uz-ic{font-size:26px;margin-bottom:6px}
+.uz-tt{font-size:13px;font-weight:600;color:#2C4A6E}
+.uz-st{font-size:11px;color:#9BAEC0;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#EAF2FD;border:1px solid #AED6F1;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;color:#1A5FAD;margin:3px}
+.mov-panel{display:none;background:#F2F7FD;border:1.5px solid #AED6F1;border-radius:12px;padding:18px;margin-bottom:16px}
+.mov-panel.open{display:block}
+
+/* ══════════════════ CONCLUSIONES ══════════════════ */
+.cl-sec{background:#fff;border-radius:14px;border:1px solid #DDE4EE;padding:26px;margin-bottom:16px}
+.cl-sec h3{font-size:15px;font-weight:700;color:#0A3566;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #EAF2FD}
+.cl-sec p{font-size:13px;color:#2C4A6E;line-height:1.85;margin-bottom:12px}
+.cl-pt{display:flex;gap:14px;margin-bottom:14px;padding:14px;background:#F5F8FC;border-radius:10px;border-left:4px solid #125FAD}
+.cl-pt-ic{font-size:22px;flex-shrink:0;margin-top:2px}
+.cl-pt h4{font-size:13px;font-weight:700;color:#0A3566;margin-bottom:5px}
+.cl-pt p{font-size:12.5px;color:#2C4A6E;line-height:1.75;margin:0}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cl-card{background:#F5F8FC;border-radius:10px;padding:16px;border:1px solid #DDE4EE}
+.cl-card h4{font-size:12px;font-weight:700;color:#125FAD;margin-bottom:6px}
+.cl-card p{font-size:12px;color:#2C4A6E;line-height:1.75;margin:0}
+.cl-sum{background:linear-gradient(135deg,#EAF2FD,#D6EAF8);border:1px solid #AED6F1;border-radius:12px;padding:18px;margin-top:4px}
+.cl-sum p{font-style:italic;color:#0A3566;margin:0;font-size:13px;line-height:1.85}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA DE LOGIN
+══════════════════════════════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-badge">SIARH · 2026</div>
+      <h1>SIARH</h1>
+      <p>Sistema de Información para Recursos Humanos, Asistencia y Nómina</p>
+      <div class="login-divider-line"></div>
+    </div>
+    <div class="login-features">
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Gestión integral de expedientes digitales</span></div>
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Control biométrico de asistencia</span></div>
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Flujo jerárquico de incidencias</span></div>
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Nómina y timbrado CFDI 4.0</span></div>
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Bitácora inmutable de auditoría (RN-33)</span></div>
+      <div class="login-feat"><div class="feat-dot"></div><span class="feat-text">Seguridad RBAC + AES-256</span></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <h2>Iniciar sesión</h2>
+      <p class="login-sub">Accede con tus credenciales institucionales</p>
+      <div class="lf-group">
+        <label>Usuario</label>
+        <input type="text" id="loginUser" value="admin.rrhh" placeholder="Ej. admin.rrhh">
+      </div>
+      <div class="lf-group">
+        <label>Contraseña</label>
+        <input type="password" value="••••••••" placeholder="Mínimo 8 caracteres alfanuméricos">
+      </div>
+      <div class="lf-group"><label>Perfil de acceso (RBAC — CU-12)</label></div>
+      <div class="role-grid" id="roleGrid">
+        <div class="r-btn sel" onclick="selRole(this)">👤 Admin RRHH</div>
+        <div class="r-btn" onclick="selRole(this)">💰 Jefe de Nómina</div>
+        <div class="r-btn" onclick="selRole(this)">📋 Jefe de Área</div>
+        <div class="r-btn" onclick="selRole(this)">🔒 Admin de Sistemas</div>
+      </div>
+      <button class="login-btn-main" onclick="doLogin()">Iniciar sesión →</button>
+      <hr class="lhr">
+      <p class="login-foot">UNITEC · LSS4V · Cuatrimestre 26-2 · SIARH-2026-001<br>Montes Sotomayor Estefanía · Morales Zarco Martha</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP PRINCIPAL
+══════════════════════════════════════════ -->
+<div class="app" id="mainApp">
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">SIARH</div>
+      <div class="sb-sub">RRHH · Asistencia · Nómina<br>SIARH-2026-001</div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Principal</div>
+      <div class="nav-it active" data-page="dashboard"><span class="nav-ic">⬛</span>Dashboard</div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Módulos del sistema</div>
+      <div class="nav-it" data-page="personal"><span class="nav-ic">👤</span>Adm. de Personal</div>
+      <div class="nav-it" data-page="asistencia"><span class="nav-ic">🕐</span>Control de Asistencia</div>
+      <div class="nav-it" data-page="incidencias"><span class="nav-ic">⚠</span>Incidencias</div>
+      <div class="nav-it" data-page="nomina"><span class="nav-ic">💰</span>Nómina</div>
+      <div class="nav-it" data-page="prestaciones"><span class="nav-ic">🎁</span>Prestaciones</div>
+      <div class="nav-it" data-page="reportes"><span class="nav-ic">📊</span>Reportes y Analítica</div>
+      <div class="nav-it" data-page="seguridad"><span class="nav-ic">🔒</span>Seguridad y Accesos</div>
+      <div class="nav-it" data-page="normativo"><span class="nav-ic">📜</span>Integración Normativa</div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Proyecto</div>
+      <div class="nav-it" data-page="conclusiones"><span class="nav-ic">📝</span>Conclusiones</div>
+    </div>
+    <div class="sb-foot">
+      UNITEC · LSS4V · 26-2<br>
+      Montes Sotomayor E.<br>
+      Morales Zarco M.
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-title" id="topbarTitle">Dashboard general</div>
+      <div class="tb-right">
+        <div class="tb-badge">Abr 2026 · Cuatrimestre 26-2</div>
+        <div class="user-chip">
+          <div class="u-av">AD</div>
+          <span class="u-nm">Administrador RRHH</span>
+        </div>
+        <div class="logout-btn" onclick="doLogout()">✕ Cerrar sesión</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+<!-- ════════════ DASHBOARD ════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="ph"><h2>Bienvenida al Sistema SIARH</h2><p>Resumen ejecutivo · Abril 2026 · SIARH-2026-001</p></div>
+  <div class="alert al-i">ℹ Prototipo de alta fidelidad — datos simulados con fines académicos. UNITEC LSS4V Cuatrimestre 26-2.</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Empleados activos</div><div class="stat-val">148</div><div class="stat-sub up">+3 altas este mes</div></div>
+    <div class="stat-card"><div class="stat-lbl">Asistencia hoy</div><div class="stat-val">94%</div><div class="stat-sub up">139 / 148 presentes</div></div>
+    <div class="stat-card"><div class="stat-lbl">Incidencias pendientes</div><div class="stat-val">12</div><div class="stat-sub dn">Sin impacto en nómina (RF-13)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Nómina quincenal</div><div class="stat-val">$312k</div><div class="stat-sub nt">Periodo cerrado</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Asistencia mensual 2026</div>
+      <div class="chart-wrap">
+        <div class="bar-w"><div class="bar" style="height:78%"></div><div class="bar-lbl">Ene</div></div>
+        <div class="bar-w"><div class="bar" style="height:85%"></div><div class="bar-lbl">Feb</div></div>
+        <div class="bar-w"><div class="bar" style="height:72%"></div><div class="bar-lbl">Mar</div></div>
+        <div class="bar-w"><div class="bar" style="height:94%;background:#2980B9"></div><div class="bar-lbl">Abr ●</div></div>
+      </div>
+      <div style="font-size:10px;color:#9BAEC0;margin-top:6px">Porcentaje de asistencia mensual — Abr = mes actual</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Alertas del sistema</div>
+      <div class="emp-row"><span style="font-size:18px">🟡</span><div class="emp-inf"><div class="emp-nm">7 incidencias esperan autorización del Jefe de Área (CU-06)</div><div class="emp-rl">Hace 2 horas · Módulo Incidencias</div></div></div>
+      <div class="emp-row"><span style="font-size:18px">🔵</span><div class="emp-inf"><div class="emp-nm">Cierre de nómina quincenal el 30 Abr 2026 (CU-07)</div><div class="emp-rl">En 7 días · Módulo Nómina</div></div></div>
+      <div class="emp-row"><span style="font-size:18px">🔴</span><div class="emp-inf"><div class="emp-nm">3 CFDI sin timbrar — RFC pendiente de validación SAT (CU-08)</div><div class="emp-rl">Acción requerida · Módulo Nómina</div></div></div>
+      <div class="emp-row" style="border:none"><span style="font-size:18px">🟢</span><div class="emp-inf"><div class="emp-nm">Tablas ISR e IMSS actualizadas conforme normativa vigente (CU-14)</div><div class="emp-rl">Ayer 09:15 · Integración Normativa</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Flujo clave del sistema <span style="font-size:11px;font-weight:400;color:#9BAEC0">Ciclo operativo SIARH</span></div>
+    <div style="display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0 4px">
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0A3566,#125FAD);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(18,95,173,.25)">🕐</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">1. Asistencia</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">Empleado registra<br>jornada (CU-03)</div>
+      </div>
+      <div style="flex:0 0 18px;height:2px;background:linear-gradient(90deg,#125FAD,#5DADE2);margin-bottom:18px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1A5FAD,#2980B9);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(41,128,185,.25)">⚡</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">2. Detección</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">Sistema genera<br>incidencias (CU-05)</div>
+      </div>
+      <div style="flex:0 0 18px;height:2px;background:linear-gradient(90deg,#2980B9,#F39C12);margin-bottom:18px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#D68910,#F39C12);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(243,156,18,.25)">✅</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">3. Autorización</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">Jefe valida<br>incidencias (CU-06)</div>
+      </div>
+      <div style="flex:0 0 18px;height:2px;background:linear-gradient(90deg,#F39C12,#27AE60);margin-bottom:18px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1A7A4A,#27AE60);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(39,174,96,.25)">📋</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">4. Nómina</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">Incidencias enviadas<br>a nómina (CU-07)</div>
+      </div>
+      <div style="flex:0 0 18px;height:2px;background:linear-gradient(90deg,#27AE60,#8E44AD);margin-bottom:18px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6C3483,#8E44AD);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(142,68,173,.25)">💰</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">5. Cálculo</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">Percepciones y<br>deducciones (RN-22)</div>
+      </div>
+      <div style="flex:0 0 18px;height:2px;background:linear-gradient(90deg,#8E44AD,#E74C3C);margin-bottom:18px"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#B03A2E,#E74C3C);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(231,76,60,.25)">📄</div>
+        <div style="font-size:11px;font-weight:700;color:#0A3566;margin-top:6px;text-align:center">6. Pagos y reportes</div>
+        <div style="font-size:10px;color:#9BAEC0;text-align:center;margin-top:2px">CFDI timbrado<br>(CU-08 · CU-10)</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Bitácora de actividad reciente <span style="font-size:11px;font-weight:400;color:#9BAEC0">Inmutable (RN-33 · CU-13)</span></div>
+    <div class="timeline">
+      <div class="ti"><div class="ti-d">Hoy 10:32 · admin.rrhh</div><div class="ti-t">Alta de empleado: EMP-0149 — Área TI · CU-01 / RF-01</div></div>
+      <div class="ti"><div class="ti-d">Hoy 09:48 · gerente.ops</div><div class="ti-t">Incidencia #38 autorizada: Permiso con goce — L. González · CU-06 / RF-12</div></div>
+      <div class="ti"><div class="ti-d">Ayer 16:48 · jnomina</div><div class="ti-t">Nómina quincenal calculada y cerrada: $312,480 MXN · CU-07 / RF-18</div></div>
+      <div class="ti" style="padding-bottom:0"><div class="ti-d">Ayer 11:00 · jnomina</div><div class="ti-t">Timbrado CFDI exitoso para 145 recibos del periodo · CU-08 / RF-19</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PERSONAL ════════════ -->
+<div class="page" id="page-personal">
+  <div class="ph"><h2>Administración de personal</h2><p>Expedientes digitales, contratos e historial laboral · CU-01 (RF-01, RF-03) · CU-02 (RF-02, RF-04)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Empleados activos</div><div class="stat-val">148</div></div>
+    <div class="stat-card"><div class="stat-lbl">Bajas este mes</div><div class="stat-val">2</div><div class="stat-sub dn">Rotación 1.3%</div></div>
+    <div class="stat-card"><div class="stat-lbl">Contratos por vencer</div><div class="stat-val">5</div><div class="stat-sub dn">Próximos 30 días</div></div>
+    <div class="stat-card"><div class="stat-lbl">Antigüedad promedio</div><div class="stat-val">3.2 años</div></div>
+  </div>
+
+  <!-- CU-01: Registrar empleado -->
+  <div class="card">
+    <div class="card-title">Registrar nuevo empleado — CU-01 (RF-01, RF-03, RN-01)</div>
+    <div class="stepper">
+      <div class="step active" id="stp1"><div class="step-c">1</div><div class="step-lbl">1. Datos personales</div></div>
+      <div class="step-ln"></div>
+      <div class="step" id="stp2"><div class="step-c">2</div><div class="step-lbl">2. Datos laborales</div></div>
+      <div class="step-ln"></div>
+      <div class="step" id="stp3"><div class="step-c">3</div><div class="step-lbl">3. Documentos</div></div>
+      <div class="step-ln"></div>
+      <div class="step" id="stp4"><div class="step-c">4</div><div class="step-lbl">4. Confirmar</div></div>
+    </div>
+    <div class="tab-row">
+      <div class="tab active" onclick="swPT(this,'pt1')">👤 Datos personales</div>
+      <div class="tab" onclick="swPT(this,'pt2')">📋 Datos laborales</div>
+      <div class="tab" onclick="swPT(this,'pt3')">📂 Documentos</div>
+      <div class="tab" onclick="swPT(this,'pt4')">✓ Confirmar</div>
+    </div>
+
+    <!-- TAB P1: DATOS PERSONALES -->
+    <div class="tc active" id="pt1">
+      <div class="fs">
+        <div class="fs-title">👤 Identificación personal</div>
+        <div class="fr"><div class="fg"><label>Nombre(s) <span class="req">*</span></label><input type="text" placeholder="Ej. María Elena"></div><div class="fg"><label>Apellido paterno <span class="req">*</span></label><input type="text" placeholder="Ej. García"></div></div>
+        <div class="fr"><div class="fg"><label>Apellido materno</label><input type="text" placeholder="Ej. Ruiz"></div><div class="fg"><label>Fecha de nacimiento <span class="req">*</span></label><input type="date"></div></div>
+        <div class="fr">
+          <div class="fg"><label>CURP <span class="req">*</span></label><input type="text" placeholder="18 caracteres" maxlength="18"><div class="hint">El sistema verifica unicidad (RN-01 · A1 CU-01)</div></div>
+          <div class="fg"><label>RFC <span class="req">*</span></label><input type="text" placeholder="13 caracteres" maxlength="13"><div class="hint">El sistema verifica unicidad (RN-02)</div></div>
+        </div>
+        <div class="fr"><div class="fg"><label>Género</label><select><option>Femenino</option><option>Masculino</option><option>Prefiero no decir</option></select></div><div class="fg"><label>Estado civil</label><select><option>Soltero/a</option><option>Casado/a</option><option>Otro</option></select></div></div>
+      </div>
+      <div class="fs">
+        <div class="fs-title">🏠 Domicilio y contacto</div>
+        <div class="fr"><div class="fg full"><label>Domicilio completo <span class="req">*</span></label><input type="text" placeholder="Calle, número, colonia, municipio, estado, CP"></div></div>
+        <div class="fr"><div class="fg"><label>Teléfono celular</label><input type="tel" placeholder="10 dígitos"></div><div class="fg"><label>Correo electrónico personal</label><input type="email" placeholder="correo@ejemplo.com"></div></div>
+        <div class="fr"><div class="fg"><label>Número IMSS / NSS</label><input type="text" placeholder="11 dígitos"></div><div class="fg"><label>INFONAVIT (si aplica)</label><input type="text" placeholder="Número de crédito"></div></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-p" onclick="swPTid('pt2')">Siguiente: Datos laborales →</button></div>
+    </div>
+
+    <!-- TAB P2: DATOS LABORALES -->
+    <div class="tc" id="pt2">
+      <div class="fs">
+        <div class="fs-title">📋 Contrato y plaza (RF-03)</div>
+        <div class="fr"><div class="fg"><label>Tipo de plaza <span class="req">*</span></label><select><option>Base</option><option>Confianza</option><option>Eventual</option></select></div><div class="fg"><label>Tipo de contrato <span class="req">*</span></label><select><option>Tiempo indefinido</option><option>Tiempo determinado</option><option>Honorarios</option></select></div></div>
+        <div class="fr"><div class="fg"><label>Fecha inicio contrato <span class="req">*</span></label><input type="date"></div><div class="fg"><label>Fecha fin (si aplica)</label><input type="date"></div></div>
+      </div>
+      <div class="fs">
+        <div class="fs-title">🏢 Asignación organizacional (RN-04)</div>
+        <div class="fr"><div class="fg"><label>Área / Departamento <span class="req">*</span></label><select><option>TI</option><option>Recursos Humanos</option><option>Finanzas</option><option>Operaciones</option><option>Administración</option></select></div><div class="fg"><label>Puesto / Cargo <span class="req">*</span></label><input type="text" placeholder="Ej. Analista de Sistemas"></div></div>
+        <div class="fr"><div class="fg"><label>Jefe inmediato <span class="req">*</span></label><select><option>Mariana Salinas — Operaciones</option><option>Roberto Pérez — Finanzas</option><option>Carlos Mendoza — TI</option></select></div><div class="fg"><label>Turno asignado <span class="req">*</span></label><select><option>Matutino 08:00–17:00</option><option>Vespertino 14:00–22:00</option><option>Nocturno 22:00–06:00</option><option>Mixto</option></select></div></div>
+        <div class="fr"><div class="fg"><label>Fecha de ingreso <span class="req">*</span></label><input type="date"></div><div class="fg"><label>Número de empleado</label><input type="text" value="EMP-0149" readonly><div class="hint">Generado por el sistema (RF-01 · CU-01)</div></div></div>
+      </div>
+      <div class="fs">
+        <div class="fs-title">💰 Datos de nómina (RF-04)</div>
+        <div class="fr"><div class="fg"><label>Salario diario (MXN) <span class="req">*</span></label><input type="number" placeholder="Ej. 450.00"><div class="hint">Se registra en historial salarial (RF-04)</div></div><div class="fg"><label>CLABE interbancaria</label><input type="text" placeholder="18 dígitos"></div></div>
+        <div class="fr"><div class="fg"><label>Banco</label><select><option>BBVA</option><option>Santander</option><option>Banamex</option><option>HSBC</option><option>Banorte</option></select></div><div class="fg"><label>Método de pago</label><select><option>Transferencia electrónica</option><option>Cheque</option></select></div></div>
+      </div>
+      <div class="btn-row"><button class="btn" onclick="swPTid('pt1')">← Atrás</button><button class="btn btn-p" onclick="swPTid('pt3')">Siguiente: Documentos →</button></div>
+    </div>
+
+    <!-- TAB P3: DOCUMENTOS (CU-01 paso 5) -->
+    <div class="tc" id="pt3">
+      <div class="fs">
+        <div class="fs-title">📂 Carga de documentos — expediente digital (CU-01, paso 5)</div>
+        <div class="alert al-i">ℹ Formatos: PDF, JPG, PNG. Máx. 5 MB por archivo. Todos los documentos se vinculan al ID de empleado generado.</div>
+        <div class="upload-grid">
+          <div class="upload-small"><input type="file" accept=".pdf,.jpg,.png"><div class="u-ic">🪪</div><div class="u-lb">Identificación oficial</div><div class="u-ht">INE / Pasaporte · PDF/JPG</div></div>
+          <div class="upload-small"><input type="file" accept=".pdf"><div class="u-ic">📋</div><div class="u-lb">Contrato firmado</div><div class="u-ht">PDF · Requerido</div></div>
+          <div class="upload-small"><input type="file" accept=".pdf,.jpg"><div class="u-ic">🎓</div><div class="u-lb">Constancia de estudios</div><div class="u-ht">PDF/JPG</div></div>
+          <div class="upload-small"><input type="file" accept=".pdf,.jpg"><div class="u-ic">🏥</div><div class="u-lb">Carta médica / IMSS</div><div class="u-ht">PDF/JPG</div></div>
+          <div class="upload-small"><input type="file" accept=".pdf,.jpg"><div class="u-ic">🏠</div><div class="u-lb">Comprobante de domicilio</div><div class="u-ht">PDF/JPG · Máx. 3 meses</div></div>
+          <div class="upload-small"><input type="file" accept=".jpg,.png"><div class="u-ic">📷</div><div class="u-lb">Fotografía reciente</div><div class="u-ht">JPG/PNG · Fondo blanco</div></div>
+        </div>
+        <div class="upload-zone"><input type="file" accept=".pdf,.jpg,.png" multiple><div class="uz-ic">📁</div><div class="uz-tt">Documentos adicionales (opcional)</div><div class="uz-st">Arrastra o haz clic · PDF / JPG / PNG</div></div>
+      </div>
+      <div class="btn-row"><button class="btn" onclick="swPTid('pt2')">← Atrás</button><button class="btn btn-p" onclick="swPTid('pt4')">Siguiente: Confirmar →</button></div>
+    </div>
+
+    <!-- TAB P4: CONFIRMAR (CU-01 paso 6) -->
+    <div class="tc" id="pt4">
+      <div class="alert al-w">⚠ Revisa la información antes de registrar. El sistema generará el ID único, guardará el expediente y notificará "Registro Exitoso" (CU-01, paso 6).</div>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#125FAD;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Datos personales</div>
+          <div class="info-grid">
+            <div class="ii"><label>Nombre</label><span>María E. García Ruiz</span></div>
+            <div class="ii"><label>CURP</label><span>GARM950312MDFRZR04</span></div>
+            <div class="ii"><label>RFC</label><span>GARM950312AB3</span></div>
+            <div class="ii"><label>Fecha nacimiento</label><span>12/03/1995</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#125FAD;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Datos laborales</div>
+          <div class="info-grid">
+            <div class="ii"><label>Área</label><span>TI</span></div>
+            <div class="ii"><label>Puesto</label><span>Analista de Sistemas</span></div>
+            <div class="ii"><label>Salario diario</label><span>$450.00 MXN</span></div>
+            <div class="ii"><label>Plaza</label><span>Base</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <div style="font-size:11px;font-weight:700;color:#125FAD;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Documentos cargados</div>
+        <span class="chip">🪪 Identificación.pdf</span><span class="chip">📋 Contrato.pdf</span><span class="chip">🎓 Constancia.pdf</span><span class="chip">🏠 Domicilio.pdf</span>
+      </div>
+      <div class="alert al-d">🔴 A1 CU-01: Si el CURP/RFC ya existe el sistema cancela el registro automáticamente. A2: Campos obligatorios marcados en rojo bloquean el botón.</div>
+      <div class="btn-row">
+        <button class="btn" onclick="swPTid('pt3')">← Atrás</button>
+        <button class="btn btn-s" onclick="alert('✅ Empleado registrado exitosamente.\n\nID generado: EMP-0149 · Estatus: Activo\nBitácora actualizada (RN-33 · CU-13)\nNotificación enviada.')">✓ Confirmar y registrar empleado</button>
+        <button class="btn btn-d">✕ Cancelar registro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CU-02: REGISTRAR MOVIMIENTO -->
+  <div class="card">
+    <div class="card-title">
+      Directorio de empleados
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm" style="background:#E8F5EE;color:#1A7A4A;border-color:#82E0AA" onclick="toggleMov()">⇄ Registrar movimiento (CU-02)</button>
+        <button class="btn btn-sm btn-p">+ Nuevo empleado</button>
+      </div>
+    </div>
+
+    <!-- Panel CU-02 oculto por defecto -->
+    <div class="mov-panel" id="movPanel">
+      <div class="fs-title" style="margin-bottom:12px">⇄ Registrar movimiento de personal — CU-02 (RF-02, RF-04, RN-04)</div>
+      <div class="alert al-i">ℹ Precondición: el empleado debe contar con un expediente activo. El sistema cerrará el registro anterior y creará uno nuevo con la fecha de vigencia definida.</div>
+      <div class="fr">
+        <div class="fg"><label>Empleado <span class="req">*</span></label>
+          <select>
+            <option>Seleccionar por ID único…</option>
+            <option>EMP-0001 — Carlos Mendoza</option>
+            <option>EMP-0002 — Laura González</option>
+            <option>EMP-0003 — Roberto Pérez</option>
+            <option>EMP-0004 — Mariana Salinas</option>
+            <option>EMP-0005 — Jorge Ramírez</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tipo de movimiento <span class="req">*</span></label>
+          <select id="selMov" onchange="showMovSub()">
+            <option value="">Seleccionar…</option>
+            <option value="promo">Promoción / Ascenso</option>
+            <option value="sal">Cambio salarial</option>
+            <option value="plaza">Cambio de tipo de plaza</option>
+            <option value="area">Cambio de área</option>
+            <option value="baja">Baja voluntaria</option>
+            <option value="reincorp">Reincorporación</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sub-campos dinámicos por tipo (CU-02 paso 3) -->
+      <div id="sub-promo" style="display:none" class="fr"><div class="fg full"><label>Nuevo puesto en la escala jerárquica <span class="req">*</span></label><input type="text" placeholder="Ej. Líder de Proyecto — TI"></div></div>
+      <div id="sub-sal" style="display:none" class="fr"><div class="fg"><label>Nuevo salario diario (MXN) <span class="req">*</span></label><input type="number" placeholder="Ej. 550.00"><div class="hint">A2 CU-02: Salario en cero bloquea el guardado (RN-02)</div></div><div class="fg"><label>Valor anterior (registro)</label><input type="text" value="$450.00 — registrado como Histórico" readonly></div></div>
+      <div id="sub-plaza" style="display:none" class="fr"><div class="fg full"><label>Nuevo tipo de contrato <span class="req">*</span></label><select><option>Base</option><option>Confianza</option><option>Eventual</option></select></div></div>
+      <div id="sub-area" style="display:none" class="fr"><div class="fg"><label>Nueva área / departamento <span class="req">*</span></label><select><option>TI</option><option>Finanzas</option><option>RRHH</option><option>Operaciones</option></select></div><div class="fg"><label>Nuevo jefe inmediato</label><select><option>Mariana Salinas</option><option>Roberto Pérez</option></select></div></div>
+
+      <div class="fr">
+        <div class="fg"><label>Fecha efectiva del movimiento <span class="req">*</span></label><input type="date"><div class="hint">A1 CU-02: No puede ser anterior a la fecha de contratación original</div></div>
+        <div class="fg"><label>Autorizado por</label><select><option>Dirección de RRHH</option><option>Gerente de Área</option><option>Director General</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:14px"><label>Observaciones / justificación</label><textarea placeholder="Describe el motivo del movimiento. El sistema registrará el valor anterior y el nuevo en bitácora (RN-33 · CU-02, paso 7)."></textarea></div>
+      <div class="btn-row">
+        <button class="btn btn-s" onclick="alert('✅ Movimiento registrado.\n\nRegistro anterior → Estatus: Histórico\nNuevo registro con vigencia: activado\nBitácora: valor anterior vs. nuevo (RN-33 · CU-02)')">✓ Guardar movimiento</button>
+        <button class="btn" onclick="toggleMov()">Cancelar</button>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>ID</th><th>Nombre</th><th>Área</th><th>Puesto</th><th>Plaza</th><th>Antigüedad</th><th>Estatus</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>EMP-0001</td><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:10px">CM</div>Carlos Mendoza</div></td><td>TI</td><td>Desarrollador</td><td><span class="badge bb">Base</span></td><td>2 años</td><td><span class="badge bg">Activo</span></td><td><span class="lnk">Ver · Mover</span></td></tr>
+        <tr><td>EMP-0002</td><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:10px">LG</div>Laura González</div></td><td>RRHH</td><td>Analista</td><td><span class="badge bb">Base</span></td><td>4 años</td><td><span class="badge bg">Activo</span></td><td><span class="lnk">Ver · Mover</span></td></tr>
+        <tr><td>EMP-0003</td><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:10px">RP</div>Roberto Pérez</div></td><td>Finanzas</td><td>Contador</td><td><span class="badge bp">Confianza</span></td><td>6 años</td><td><span class="badge bg">Activo</span></td><td><span class="lnk">Ver · Mover</span></td></tr>
+        <tr><td>EMP-0004</td><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:10px">MS</div>Mariana Salinas</div></td><td>Operaciones</td><td>Gerente</td><td><span class="badge bp">Confianza</span></td><td>8 años</td><td><span class="badge ba">Licencia</span></td><td><span class="lnk">Ver · Mover</span></td></tr>
+        <tr><td>EMP-0005</td><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:10px">JR</div>Jorge Ramírez</div></td><td>TI</td><td>Diseñador UX</td><td><span class="badge bgr">Eventual</span></td><td>1 año</td><td><span class="badge bg">Activo</span></td><td><span class="lnk">Ver · Mover</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════ ASISTENCIA ════════════ -->
+<div class="page" id="page-asistencia">
+  <div class="ph"><h2>Control de asistencia</h2><p>Registro de jornada laboral y catálogos de tiempo · CU-03 (RF-05, RF-08) · CU-04 (RF-14, RN-08, RN-09)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Presentes hoy</div><div class="stat-val">139</div><div class="stat-sub up">94.5%</div></div>
+    <div class="stat-card"><div class="stat-lbl">Retardos hoy</div><div class="stat-val">6</div><div class="stat-sub dn">Incidencia auto (A2-CU-03)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Faltas hoy</div><div class="stat-val">3</div><div class="stat-sub dn">Incidencia generada (CU-05)</div></div>
+    <div class="stat-card"><div class="stat-lbl">H. extra semana</div><div class="stat-val">47 h</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Registro de jornada — 23 Abr 2026 · CU-03</div>
+    <div class="alert al-i">ℹ A1-CU-03: El sistema rechaza doble registro en el mismo turno (RN-06). A3: Autenticación fallida → bitácora de seguridad (CU-12).</div>
+    <table>
+      <thead><tr><th>Empleado</th><th>Turno asignado</th><th>Entrada</th><th>Salida</th><th>Retardo (min)</th><th>H. Extra</th><th>Método</th><th>Estatus</th></tr></thead>
+      <tbody>
+        <tr><td>Carlos Mendoza</td><td>08:00–17:00</td><td>08:03</td><td>—</td><td>—</td><td>—</td><td>Biométrico</td><td><span class="badge bg">Presente</span></td></tr>
+        <tr><td>Laura González</td><td>08:00–17:00</td><td>08:22</td><td>—</td><td>22 min</td><td>—</td><td>Tarjeta</td><td><span class="badge ba">Retardo</span></td></tr>
+        <tr><td>Roberto Pérez</td><td>09:00–18:00</td><td>09:01</td><td>—</td><td>—</td><td>—</td><td>App</td><td><span class="badge bg">Presente</span></td></tr>
+        <tr><td>Mariana Salinas</td><td>08:00–17:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge bgr">Licencia</span></td></tr>
+        <tr><td>Jorge Ramírez</td><td>08:00–17:00</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge br">Falta</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Registro manual de jornada — CU-03</div>
+      <div class="fr"><div class="fg"><label>Empleado</label><select><option>Carlos Mendoza</option><option>Laura González</option><option>Roberto Pérez</option></select></div><div class="fg"><label>Tipo de movimiento</label><select><option>Entrada</option><option>Salida</option><option>Salida a comida</option><option>Regreso de comida</option></select></div></div>
+      <div class="fr"><div class="fg"><label>Fecha</label><input type="date"></div><div class="fg"><label>Hora</label><input type="time"></div></div>
+      <button class="btn btn-p">Registrar movimiento</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Catálogos de tiempo — CU-04 (RN-08, RN-09)</div>
+      <div class="alert al-w" style="margin-bottom:10px">⚠ A2-CU-04: Modificar turno con registros del día actual solo surte efecto al siguiente ciclo.</div>
+      <table>
+        <thead><tr><th>Turno</th><th>Entrada</th><th>Salida</th><th>Tolerancia</th><th>Tipo</th></tr></thead>
+        <tbody>
+          <tr><td>Matutino</td><td>08:00</td><td>17:00</td><td>10 min</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>Vespertino</td><td>14:00</td><td>22:00</td><td>10 min</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>Nocturno</td><td>22:00</td><td>06:00</td><td>15 min</td><td><span class="badge ba">A1: Cruza medianoche</span></td></tr>
+        </tbody>
+      </table>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-p">+ Nueva jornada</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ INCIDENCIAS ════════════ -->
+<div class="page" id="page-incidencias">
+  <div class="ph"><h2>Módulo de incidencias</h2><p>Procesamiento, clasificación y autorización · CU-05 (RF-06, RF-07, RF-30) · CU-06 (RF-10, RF-11, RF-12, RN-12, RN-13, RN-15, RN-32)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Pendientes</div><div class="stat-val">12</div><div class="stat-sub dn">Sin impacto en nómina (RF-13)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Aprobadas mes</div><div class="stat-val">38</div><div class="stat-sub up">Con impacto — RF-13</div></div>
+    <div class="stat-card"><div class="stat-lbl">Rechazadas</div><div class="stat-val">4</div></div>
+    <div class="stat-card"><div class="stat-lbl">Faltas injust. mes</div><div class="stat-val">7</div><div class="stat-sub dn">Con descuento proporcional</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Incidencias pendientes de autorización — CU-06 (RN-32)</div>
+    <div class="alert al-w">⚠ RN-32 · A2-CU-06: Solo el jefe inmediato del área puede autorizar o rechazar. Intentos de otros roles quedan registrados en bitácora.</div>
+    <table>
+      <thead><tr><th>Empleado</th><th>Tipo</th><th>Origen</th><th>Fechas</th><th>Goce sueldo</th><th>Estatus</th><th>Acción (Jefe de Área)</th></tr></thead>
+      <tbody>
+        <tr><td>Laura González</td><td>Permiso personal</td><td>Manual — Admin RH</td><td>25 Abr</td><td>Sí</td><td><span class="badge ba">Pendiente</span></td><td><span class="lnk">Autorizar / Rechazar</span></td></tr>
+        <tr><td>Jorge Ramírez</td><td>Falta injustificada</td><td>Automático — Sistema (CU-05)</td><td>23 Abr</td><td>No</td><td><span class="badge ba">Pendiente</span></td><td><span class="lnk">Autorizar / Rechazar</span></td></tr>
+        <tr><td>Ana Herrera</td><td>Incapacidad médica</td><td>Manual — Admin RH</td><td>20–24 Abr</td><td>IMSS (RN-21)</td><td><span class="badge ba">Pendiente</span></td><td><span class="lnk">Autorizar / Rechazar</span></td></tr>
+        <tr><td>Roberto Pérez</td><td>Vacaciones</td><td>Empleado</td><td>28 Abr–2 May</td><td>Sí</td><td><span class="badge bg">Aprobada</span></td><td><span class="lnk">Ver detalle</span></td></tr>
+        <tr><td>Carlos Mendoza</td><td>Horas extra</td><td>Gerente</td><td>20 Abr</td><td>Sí (+25%)</td><td><span class="badge bg">Aprobada</span></td><td><span class="lnk">Ver detalle</span></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:#9BAEC0;margin-top:10px">A1-CU-06: El Jefe puede reclasificar "Falta" → "Vacaciones" o "Permiso con goce" si el empleado presenta comprobante antes de autorizar.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Registrar incidencia manual — CU-05 (Escenario Manual)</div>
+    <div class="fr"><div class="fg"><label>Empleado <span class="req">*</span></label><select><option>Seleccionar…</option><option>Carlos Mendoza</option><option>Laura González</option><option>Roberto Pérez</option></select></div><div class="fg"><label>Tipo de incidencia (RF-11)</label><select><option>Falta injustificada</option><option>Retardo</option><option>Permiso con goce de sueldo</option><option>Permiso sin goce de sueldo</option><option>Incapacidad médica</option><option>Vacaciones</option><option>Horas extra</option><option>Comisión especial</option></select></div></div>
+    <div class="fr"><div class="fg"><label>Fecha inicio</label><input type="date"></div><div class="fg"><label>Fecha fin</label><input type="date"></div></div>
+    <div class="fg" style="margin-bottom:12px"><label>Observaciones / evidencia</label><textarea placeholder="Folio de incapacidad, justificante, descripción del motivo…"></textarea></div>
+    <div class="fg" style="margin-bottom:14px">
+      <label>Evidencia digital (opcional)</label>
+      <div class="upload-zone" style="padding:12px"><input type="file" accept=".pdf,.jpg,.png"><div class="uz-ic">📎</div><div class="uz-tt">Adjuntar evidencia</div><div class="uz-st">PDF, JPG o PNG · Máx. 5 MB</div></div>
+    </div>
+    <button class="btn btn-p">Registrar incidencia</button>
+  </div>
+</div>
+
+<!-- ════════════ NÓMINA ════════════ -->
+<div class="page" id="page-nomina">
+  <div class="ph"><h2>Módulo de nómina</h2><p>Cálculo, cierre y timbrado CFDI 4.0 · CU-07 (RF-13,15,16,18, RN-16–22,36,37) · CU-08 (RF-18,19,32, RN-23,38)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Total percepciones</div><div class="stat-val">$376k</div></div>
+    <div class="stat-card"><div class="stat-lbl">Total deducciones</div><div class="stat-val">$64k</div><div class="stat-sub dn">ISR + IMSS + faltas</div></div>
+    <div class="stat-card"><div class="stat-lbl">Neto a pagar (RN-22)</div><div class="stat-val">$312k</div><div class="stat-sub up">148 empleados</div></div>
+    <div class="stat-card"><div class="stat-lbl">CFDI timbrados</div><div class="stat-val">145/148</div><div class="stat-sub dn">3 RFC inválidos (A1-CU-08)</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Cálculo y cierre de nómina — CU-07</div>
+      <div class="fr"><div class="fg"><label>Periodo (RN-16)</label><select><option>Quincenal</option><option>Semanal</option><option>Mensual</option></select></div><div class="fg"><label>Quincena</label><select><option>1ra quincena Abr 2026</option><option>2da quincena Abr 2026</option></select></div></div>
+      <div class="fg" style="margin-bottom:14px"><label>Área</label><select><option>Todas las áreas</option><option>TI</option><option>Finanzas</option><option>RRHH</option><option>Operaciones</option></select></div>
+      <div class="btn-row" style="margin-bottom:4px">
+        <button class="btn btn-p">Calcular nómina (CU-07)</button>
+        <button class="btn" style="background:#E8F5EE;color:#1A7A4A;border-color:#82E0AA">Timbrar CFDI (CU-08)</button>
+      </div>
+      <div class="total-box">
+        <div class="tb-lbl">1ra quincena Abr 2026 — Cerrada</div>
+        <div class="tb-amt">$312,480 MXN</div>
+        <div class="tb-det">Percepciones $376,240 | Deducciones $63,760 (RN-22: Total = Percep. − Deduc.)</div>
+      </div>
+      <div class="immut">🔒 RN-37 · A1-CU-07: Incidencias pendientes bloquean el cierre. A2: Reapertura requiere doble aprobación + bitácora.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Recibos por empleado — CU-08 (RF-19)</div>
+      <table>
+        <thead><tr><th>Empleado</th><th>Percep.</th><th>Deduc.</th><th>Neto</th><th>CFDI</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr><td>C. Mendoza</td><td>$6,750</td><td>$1,120</td><td>$5,630</td><td><span class="badge bg">Timbrado</span></td><td><span class="lnk">PDF/XML</span></td></tr>
+          <tr><td>L. González</td><td>$5,200</td><td>$980</td><td>$4,220</td><td><span class="badge bg">Timbrado</span></td><td><span class="lnk">PDF/XML</span></td></tr>
+          <tr><td>R. Pérez</td><td>$7,100</td><td>$1,340</td><td>$5,760</td><td><span class="badge ba">RFC inválido</span></td><td><span class="lnk">Corregir (A1-CU-08)</span></td></tr>
+          <tr><td>J. Ramírez</td><td>$4,320</td><td>$980</td><td>$3,340</td><td><span class="badge bg">Timbrado</span></td><td><span class="lnk">PDF/XML</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#9BAEC0;margin-top:10px">A2-CU-08: Falla con PAC → reintento disponible sin alterar nómina cerrada.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PRESTACIONES ════════════ -->
+<div class="page" id="page-prestaciones">
+  <div class="ph"><h2>Prestaciones y beneficios</h2><p>Vacaciones, aguinaldo, permisos y seguros · CU-09 (RF-21, RF-22, RN-24–27)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Días vac. disponibles</div><div class="stat-val">428</div><div class="stat-sub nt">Total empresa</div></div>
+    <div class="stat-card"><div class="stat-lbl">Vac. tomadas (año)</div><div class="stat-val">187</div></div>
+    <div class="stat-card"><div class="stat-lbl">Aguinaldo estimado</div><div class="stat-val">$468k</div><div class="stat-sub nt">Dic 2026 (RN-25)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Permisos activos</div><div class="stat-val">3</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Gestión de prestaciones — CU-09 (RF-21, RF-22)</div>
+      <div class="fr"><div class="fg"><label>Empleado</label><select><option>Carlos Mendoza (2 años)</option><option>Laura González (4 años)</option><option>Roberto Pérez (6 años)</option></select></div><div class="fg"><label>Días disponibles (RN-24)</label><input type="text" value="14 días disponibles" readonly></div></div>
+      <div class="fr"><div class="fg"><label>Fecha inicio vacaciones</label><input type="date"></div><div class="fg"><label>Fecha fin</label><input type="date"></div></div>
+      <button class="btn btn-p" style="margin-bottom:14px">Solicitar vacaciones → Nómina</button>
+      <div style="padding-top:12px;border-top:1px solid #EEF2F8">
+        <div style="font-size:11px;color:#9BAEC0;font-weight:700;margin-bottom:6px">Saldo — Carlos Mendoza (2 años antigüedad)</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>12/14 días restantes</span><span style="color:#125FAD;font-weight:700">86%</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:86%"></div></div>
+        <div style="font-size:11px;color:#9BAEC0;margin-top:6px">Prima vacacional 25% → enviada automáticamente a nómina (RN-24 · CU-09, paso 7)</div>
+        <div style="font-size:11px;color:#9BAEC0;margin-top:2px">A1-CU-09: Si el empleado fue dado de baja → cálculo proporcional para finiquito</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tabla LFT — Antigüedad y días (RN-24, RN-25)</div>
+      <table>
+        <thead><tr><th>Antigüedad</th><th>Días vac.</th><th>Prima vac.</th><th>Aguinaldo</th></tr></thead>
+        <tbody>
+          <tr><td>1 año</td><td>12 días</td><td>25%</td><td>15 días</td></tr>
+          <tr><td>2 años</td><td>14 días</td><td>25%</td><td>15 días</td></tr>
+          <tr><td>3 años</td><td>16 días</td><td>25%</td><td>15 días</td></tr>
+          <tr><td>4 años</td><td>18 días</td><td>25%</td><td>15 días</td></tr>
+          <tr><td>5–9 años</td><td>20 días</td><td>25%</td><td>15 días</td></tr>
+          <tr><td>10+ años</td><td>+2 c/5 años</td><td>25%</td><td>15 días</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#9BAEC0;margin-top:10px">RN-26: Permisos con goce NO descuentan prestaciones. RN-27: Permisos sin goce SÍ descuentan base de días trabajados para cálculo proporcional.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ REPORTES ════════════ -->
+<div class="page" id="page-reportes">
+  <div class="ph"><h2>Reportes y analítica</h2><p>Reportes operativos y tablero estratégico · CU-10 (RF-24,25,26, RN-28–30) · CU-11 (RF-26, RN-28,34)</p></div>
+  <div class="tab-row">
+    <div class="tab active" onclick="swT(this,'rt1')">Asistencia y puntualidad</div>
+    <div class="tab" onclick="swT(this,'rt2')">Costos de nómina</div>
+    <div class="tab" onclick="swT(this,'rt3')">Ausentismo y rotación (KPIs)</div>
+  </div>
+  <div class="tc active" id="rt1">
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-card"><div class="stat-lbl">% Puntualidad</div><div class="stat-val">91%</div><div class="stat-sub up">Meta: 90%</div></div>
+      <div class="stat-card"><div class="stat-lbl">Días lab. promedio</div><div class="stat-val">21.4</div></div>
+      <div class="stat-card"><div class="stat-lbl">Retardos/mes</div><div class="stat-val">47</div><div class="stat-sub dn">+9 vs. mes ant.</div></div>
+      <div class="stat-card"><div class="stat-lbl">Faltas injust./mes</div><div class="stat-val">7</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Reporte por área — CU-10 (RF-24, RN-28)</div>
+      <div class="alert al-i" style="margin-bottom:12px">ℹ A1-CU-10: Los jefes de área solo ven reportes de su propio departamento (RN-32).</div>
+      <table>
+        <thead><tr><th>Área</th><th>Empl.</th><th>% Asistencia</th><th>Retardos</th><th>Faltas</th><th>H. Extra</th><th>Exportar</th></tr></thead>
+        <tbody>
+          <tr><td>TI</td><td>32</td><td>97%</td><td>4</td><td>1</td><td>28h</td><td><span class="lnk">PDF · Excel</span></td></tr>
+          <tr><td>Finanzas</td><td>18</td><td>94%</td><td>6</td><td>1</td><td>6h</td><td><span class="lnk">PDF · Excel</span></td></tr>
+          <tr><td>RRHH</td><td>12</td><td>92%</td><td>5</td><td>1</td><td>4h</td><td><span class="lnk">PDF · Excel</span></td></tr>
+          <tr><td>Operaciones</td><td>86</td><td>90%</td><td>32</td><td>4</td><td>9h</td><td><span class="lnk">PDF · Excel</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tc" id="rt2">
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-card"><div class="stat-lbl">Costo total Abr</div><div class="stat-val">$312k</div></div>
+      <div class="stat-card"><div class="stat-lbl">ISR retenido</div><div class="stat-val">$38k</div></div>
+      <div class="stat-card"><div class="stat-lbl">IMSS/INFONAVIT</div><div class="stat-val">$21k</div></div>
+      <div class="stat-card"><div class="stat-lbl">Neto pagado</div><div class="stat-val">$253k</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Desglose por área — CU-10 (RF-25, RN-30)</div>
+      <table>
+        <thead><tr><th>Área</th><th>Percep.</th><th>ISR</th><th>IMSS</th><th>Otras</th><th>Neto</th></tr></thead>
+        <tbody>
+          <tr><td>TI</td><td>$96,000</td><td>$10,800</td><td>$5,200</td><td>$2,200</td><td>$77,800</td></tr>
+          <tr><td>Finanzas</td><td>$72,000</td><td>$8,100</td><td>$3,900</td><td>$1,500</td><td>$58,500</td></tr>
+          <tr><td>RRHH</td><td>$48,000</td><td>$5,400</td><td>$2,600</td><td>$1,100</td><td>$38,900</td></tr>
+          <tr><td>Operaciones</td><td>$160,240</td><td>$14,200</td><td>$6,800</td><td>$1,960</td><td>$137,280</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tc" id="rt3">
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-card"><div class="stat-lbl">Índice ausentismo</div><div class="stat-val">2.1%</div><div class="stat-sub dn">Meta: &lt;2% (CU-11)</div></div>
+      <div class="stat-card"><div class="stat-lbl">Rotación anual</div><div class="stat-val">8.4%</div></div>
+      <div class="stat-card"><div class="stat-lbl">Incapacidades mes</div><div class="stat-val">9</div></div>
+      <div class="stat-card"><div class="stat-lbl">Días perdidos</div><div class="stat-val">34</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">KPIs estratégicos por área — CU-11 (RN-28, RN-34)</div>
+      <div class="alert al-i" style="margin-bottom:12px">ℹ A2-CU-11: Jefes de área ven solo su departamento. Director de RH ve la organización completa (RN-32).</div>
+      <table>
+        <thead><tr><th>Área</th><th>Ausentismo</th><th>Días perdidos</th><th>Rotación</th><th>Tendencia</th><th>Exportar</th></tr></thead>
+        <tbody>
+          <tr><td>TI</td><td>0.8%</td><td>3</td><td>2.1%</td><td><span class="badge bg">Mejora</span></td><td><span class="lnk">PDF</span></td></tr>
+          <tr><td>Finanzas</td><td>1.5%</td><td>5</td><td>5.0%</td><td><span class="badge bgr">Estable</span></td><td><span class="lnk">PDF</span></td></tr>
+          <tr><td>RRHH</td><td>1.9%</td><td>4</td><td>6.3%</td><td><span class="badge ba">Atención</span></td><td><span class="lnk">PDF</span></td></tr>
+          <tr><td>Operaciones</td><td>3.2%</td><td>22</td><td>12.8%</td><td><span class="badge br">Crítico</span></td><td><span class="lnk">PDF</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEGURIDAD ════════════ -->
+<div class="page" id="page-seguridad">
+  <div class="ph"><h2>Seguridad y control de accesos</h2><p>Administración RBAC y bitácora inmutable de auditoría · CU-12 (RF-20,27,29, RN-31,32,34) · CU-13 (RF-12, RN-33,38)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Usuarios activos</div><div class="stat-val">24</div></div>
+    <div class="stat-card"><div class="stat-lbl">Roles definidos</div><div class="stat-val">6</div></div>
+    <div class="stat-card"><div class="stat-lbl">Intentos fallidos hoy</div><div class="stat-val">2</div><div class="stat-sub dn">Bloqueo a los 5 (RNF-04)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Acciones en bitácora</div><div class="stat-val">1,248</div><div class="stat-sub nt">Inmutables (RN-33)</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Gestión de usuarios y roles RBAC — CU-12</div>
+      <table>
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Módulos con acceso</th><th>Último acceso</th><th>Estatus</th></tr></thead>
+        <tbody>
+          <tr><td>admin.rrhh</td><td><span class="badge bb">Admin RRHH</span></td><td>Personal, Reportes, Seg.</td><td>Hoy 10:30</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>jnomina</td><td><span class="badge bb">Jefe Nómina</span></td><td>Nómina, Prestac., Report.</td><td>Hoy 09:15</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>gerente.ops</td><td><span class="badge bgr">Jefe de Área</span></td><td>Asistencia, Incidencias</td><td>Ayer 16:40</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>auditor1</td><td><span class="badge ba">Auditor</span></td><td>Solo lectura — Bitácora</td><td>20 Abr</td><td><span class="badge bg">Activo</span></td></tr>
+          <tr><td>ti.sistemas</td><td><span class="badge bp">Admin TI</span></td><td>Seguridad, Integración</td><td>22 Abr</td><td><span class="badge bg">Activo</span></td></tr>
+        </tbody>
+      </table>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-p btn-sm">+ Nuevo usuario</button><button class="btn btn-sm">Asignar rol</button></div>
+      <div style="font-size:11px;color:#9BAEC0;margin-top:10px">JWT + OAuth 2.0 · AES-256 en reposo · HTTPS/TLS 1.2+ (RNF-04)<br>A1-CU-12: Cambio de salario sin orden de movimiento → alerta de seguridad.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Bitácora de auditoría inmutable — CU-13 (RN-33, RN-38)</div>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Usuario</th><th>IP origen</th><th>Acción</th><th>Módulo</th><th>Valor ant. → nuevo</th></tr></thead>
+        <tbody>
+          <tr><td>10:32:04</td><td>admin.rrhh</td><td>192.168.1.5</td><td>Alta empleado</td><td>Personal</td><td>— → EMP-0149</td></tr>
+          <tr><td>10:15:22</td><td>jnomina</td><td>192.168.1.8</td><td>Cierre nómina</td><td>Nómina</td><td>Abierto → Cerrado</td></tr>
+          <tr><td>09:48:11</td><td>gerente.ops</td><td>192.168.1.12</td><td>Autorizó incid. #38</td><td>Incidencias</td><td>Pendiente → Aprobada</td></tr>
+          <tr><td>09:30:55</td><td>admin.rrhh</td><td>192.168.1.5</td><td>Cambio salarial</td><td>Personal</td><td>$450 → $500</td></tr>
+          <tr><td>09:15:01</td><td>jnomina</td><td>192.168.1.8</td><td>Timbró ×145 CFDI</td><td>Nómina</td><td>Sin sello → Timbrado</td></tr>
+        </tbody>
+      </table>
+      <div class="immut">🔒 A1-CU-13: Cualquier intento de editar/borrar la bitácora es bloqueado por trigger de solo inserción y genera alerta de alto nivel (RN-33).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ INTEGRACIÓN NORMATIVA ════════════ -->
+<div class="page" id="page-normativo">
+  <div class="ph"><h2>Integración y cumplimiento normativo</h2><p>Sincronización de datos, cumplimiento SAT/IMSS/INFONAVIT · CU-14 (RF-32, RN-30,35,36)</p></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">CFDI generados (mes)</div><div class="stat-val">145</div><div class="stat-sub up">Validados SAT</div></div>
+    <div class="stat-card"><div class="stat-lbl">Total timbrado</div><div class="stat-val">$312k</div><div class="stat-sub up">Coincide con nómina (RN-22)</div></div>
+    <div class="stat-card"><div class="stat-lbl">Reportes IMSS</div><div class="stat-val">3</div><div class="stat-sub nt">Listos para carga</div></div>
+    <div class="stat-card"><div class="stat-lbl">Discrepancias</div><div class="stat-val">0</div><div class="stat-sub up">Sin alertas críticas</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Proceso de sincronización — CU-14</div>
+    <div class="alert al-i">ℹ Precondición CU-14: La nómina debe estar cerrada y timbrada (CU-08) y las bitácoras generadas (CU-13).</div>
+    <div class="alert al-d">⚠ A1-CU-14: Si el total timbrado no coincide con el calculado en nómina, el sistema bloquea la exportación y emite alerta crítica al Auditor Interno.</div>
+    <table>
+      <thead><tr><th>Proceso</th><th>Descripción</th><th>Normativa</th><th>Estatus</th><th>Fecha</th></tr></thead>
+      <tbody>
+        <tr><td>Validación CFDI</td><td>Contraste XML vs. cálculo de nómina (RN-22)</td><td>SAT</td><td><span class="badge bg">Validado</span></td><td>30 Abr 2026</td></tr>
+        <tr><td>Dispersión IMSS</td><td>Archivo de cuotas obrero-patronales</td><td>IMSS</td><td><span class="badge bg">Generado</span></td><td>30 Abr 2026</td></tr>
+        <tr><td>Dispersión INFONAVIT</td><td>Retenciones y aportaciones</td><td>INFONAVIT</td><td><span class="badge bg">Generado</span></td><td>30 Abr 2026</td></tr>
+        <tr><td>Opinión de cumplimiento</td><td>Reporte para portales gubernamentales</td><td>SAT/IMSS</td><td><span class="badge ba">En proceso</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:#9BAEC0;margin-top:10px">A2-CU-14: Si cambia el estándar técnico del CFDI (versión), el Administrador actualiza el módulo antes de proceder.</div>
+  </div>
+</div>
+
+<!-- ════════════ CONCLUSIONES ════════════ -->
+<div class="page" id="page-conclusiones">
+  <div class="ph"><h2>Conclusiones del proyecto</h2><p>Prototipado integral del Sistema SIARH · UNITEC · LSS4V · Cuatrimestre 26-2</p></div>
+
+  <div class="cl-sec">
+    <h3>Prototipado Integral del Sistema SIARH</h3>
+    <p>El desarrollo de las fases iniciales del ciclo de vida del Sistema de Información para Administración de Recursos Humanos, Asistencia y Nómina (SIARH) permitió establecer una visión estructurada del funcionamiento organizacional y de la forma en que la información debe fluir dentro de la institución, antes de avanzar a etapas de construcción real.</p>
+    <div class="cl-pt">
+      <div class="cl-pt-ic">🏗</div>
+      <div>
+        <h4>Arquitectura modular con Bajo Acoplamiento</h4>
+        <p>El sistema se diseñó bajo una arquitectura en cinco capas (Presentación, API Gateway, Lógica de Negocio, Acceso a Datos y Datos) que garantiza la independencia de los módulos. Los módulos de Asistencia, Incidencias y Nómina se comunican únicamente a través de interfaces definidas y no dependen directamente unos de otros: la asistencia alimenta automáticamente las incidencias (RF-30) y las incidencias aprobadas alimentan la nómina (RF-31), pero cada módulo puede modificarse sin romper los demás. Esto facilita el mantenimiento a largo plazo y asegura la escalabilidad del sistema conforme crezca la institución.</p>
+      </div>
+    </div>
+    <div class="cl-pt">
+      <div class="cl-pt-ic">🎯</div>
+      <div>
+        <h4>Alta Cohesión en cada módulo</h4>
+        <p>Cada uno de los ocho módulos fue diseñado con un propósito único y delimitado. El módulo de Control de Asistencia únicamente registra y valida jornadas laborales (CU-03, CU-04); el de Incidencias exclusivamente clasifica y gestiona el flujo de autorización jerárquica (CU-05, CU-06); el de Nómina solo calcula, cierra y timbra CFDI (CU-07, CU-08). Esta Alta Cohesión reduce la curva de aprendizaje del personal, evita confusiones entre funciones y facilita las pruebas de cada componente de forma independiente.</p>
+      </div>
+    </div>
+    <div class="cl-pt">
+      <div class="cl-pt-ic">📋</div>
+      <div>
+        <h4>Trazabilidad completa de requerimientos</h4>
+        <p>El prototipo está construido sobre una base de 32 requerimientos funcionales (RF-01 a RF-32), 10 requerimientos no funcionales (RNF-01 a RNF-10) y 38 reglas de negocio institucionales, todos distribuidos en 14 casos de uso (CU-01 a CU-14). Cada pantalla, formulario y flujo de navegación del prototipo puede rastrearse directamente hasta su requerimiento de origen, lo que garantiza que el sistema no incluye funciones arbitrarias y que ningún requerimiento crítico quedó sin representación visual.</p>
+      </div>
+    </div>
+    <div class="cl-pt">
+      <div class="cl-pt-ic">🔒</div>
+      <div>
+        <h4>Seguridad y cumplimiento normativo integrados desde el diseño</h4>
+        <p>La seguridad no fue tratada como una capa adicional, sino como una decisión de arquitectura tomada desde la fase de diseño. El control de acceso basado en roles (RBAC) restringe cada módulo según el perfil del usuario (CU-12); la bitácora de auditoría es inmutable por diseño de base de datos mediante triggers de solo inserción (RN-33, CU-13); los datos sensibles de nómina viajan cifrados con HTTPS/TLS 1.2 y se almacenan con AES-256. Adicionalmente, el módulo de Integración Normativa (CU-14) garantiza el cumplimiento continuo de la LFT, el SAT (CFDI 4.0), el IMSS y la LFPDPPP.</p>
+      </div>
+    </div>
+    <div class="cl-pt">
+      <div class="cl-pt-ic">⚡</div>
+      <div>
+        <h4>Validación temprana mediante prototipo de alta fidelidad (IKIWISI)</h4>
+        <p>La construcción de este prototipo funcional permitió identificar y corregir inconsistencias en el flujo de navegación antes de invertir en codificación. El principio IKIWISI ("I'll Know It When I See It") se aplicó al hacer tangibles los flujos abstractos del SRS: el equipo pudo verificar visualmente que el formulario de alta de empleado (CU-01) estaba dividido correctamente en datos personales, datos laborales y carga de documentos; que el flujo de autorización de incidencias (CU-06) respetaba la jerarquía organizacional; y que el proceso completo de nómina (CU-07 → CU-08 → CU-14) era coherente de extremo a extremo.</p>
+      </div>
+    </div>
+    <div class="cl-sum">
+      <p>💬 <strong>En síntesis:</strong> el prototipo del SIARH no es únicamente una representación visual de pantallas. Es un modelo funcional que respeta los principios de diseño de sistemas modernos, está fundamentado en 38 reglas de negocio y 14 casos de uso documentados, y demuestra que la transición de los requerimientos teóricos a una solución tangible es posible cuando el ciclo de vida del desarrollo de software se aplica de forma rigurosa y estructurada. El sistema resultante será escalable, intuitivo, normativamente correcto y eficiente para la gestión del capital humano de la institución.</p>
+    </div>
+  </div>
+
+  <div class="cl-grid">
+    <div class="cl-card">
+      <h4>📊 Alcance del prototipo</h4>
+      <p>8 módulos funcionales · 14 casos de uso representados · 32 requerimientos funcionales · 10 requerimientos no funcionales · 38 reglas de negocio · Login y cierre de sesión · Formulario de empleado en 4 pasos con carga de documentos · Flujo completo Asistencia → Incidencias → Nómina → CFDI.</p>
+    </div>
+    <div class="cl-card">
+      <h4>🛠 Decisiones técnicas del prototipo</h4>
+      <p>Arquitectura de 5 capas · Stack: React.js, Node.js/Spring Boot, PostgreSQL, Docker, Nginx · Autenticación JWT + OAuth 2.0 · Cifrado AES-256 en reposo · CFDI 4.0 con complemento de nómina · Bitácora inmutable por trigger de solo inserción · Control de acceso RBAC por módulo.</p>
+    </div>
+    <div class="cl-card">
+      <h4>✅ Criterios de éxito alcanzados</h4>
+      <p>Todos los módulos representados y navegables · Cálculo de nómina trazable al 100% (RN-22) · Reducción estimada ≥60% en tiempo de procesamiento de nómina · Cumplimiento de LFT, SAT, IMSS y LFPDPPP visible en el prototipo · Flujo de autorización jerárquica funcional (RN-32).</p>
+    </div>
+    <div class="cl-card">
+      <h4>🚀 Siguientes fases del SDLC</h4>
+      <p>Desarrollo e implementación del código fuente · Pruebas unitarias (≥70% cobertura, RNF-09) · Pruebas de integración entre módulos · Pruebas de aceptación de usuario (UAT) · Despliegue en infraestructura con Docker · Plan de mantenimiento y SLA de soporte.</p>
+    </div>
+  </div>
+</div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// LOGIN
+function selRole(el){document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+function doLogin(){
+  var u=document.getElementById('loginUser').value.trim();
+  if(!u){alert('Ingresa tu usuario');return}
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('mainApp').classList.add('visible');
+}
+function doLogout(){
+  document.getElementById('mainApp').classList.remove('visible');
+  document.getElementById('loginScreen').style.display='flex';
+}
+
+// NAV
+var titles={dashboard:'Dashboard general',personal:'Administración de personal',asistencia:'Control de asistencia',incidencias:'Módulo de incidencias',nomina:'Módulo de nómina',prestaciones:'Prestaciones y beneficios',reportes:'Reportes y analítica',seguridad:'Seguridad y control de accesos',normativo:'Integración y cumplimiento normativo',conclusiones:'Conclusiones del proyecto'};
+document.querySelectorAll('.nav-it').forEach(function(item){
+  item.addEventListener('click',function(){
+    var p=this.getAttribute('data-page');
+    document.querySelectorAll('.nav-it').forEach(function(n){n.classList.remove('active')});
+    document.querySelectorAll('.page').forEach(function(pg){pg.classList.remove('active')});
+    this.classList.add('active');
+    var pg=document.getElementById('page-'+p);
+    if(pg)pg.classList.add('active');
+    document.getElementById('topbarTitle').textContent=titles[p]||p;
+    document.querySelector('.content').scrollTop=0;
+  });
+});
+
+// GENERIC TAB
+function swT(el,id){
+  var page=el.closest('.page');
+  page.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  page.querySelectorAll('.tc').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  var tc=document.getElementById(id);
+  if(tc)tc.classList.add('active');
+}
+
+// PERSONAL TABS
+function swPT(el,id){
+  var card=el.closest('.card');
+  card.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  card.querySelectorAll('.tc').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  var tc=document.getElementById(id);
+  if(tc)tc.classList.add('active');
+  // sync stepper
+  swPTid(id);
+}
+function swPTid(id){
+  var tc=document.getElementById(id);if(!tc)return;
+  var card=tc.closest('.card');
+  card.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  card.querySelectorAll('.tc').forEach(function(t){t.classList.remove('active')});
+  tc.classList.add('active');
+  var steps=['pt1','pt2','pt3','pt4'];
+  var idx=steps.indexOf(id);
+  var tabs=card.querySelectorAll('.tab');
+  if(tabs[idx])tabs[idx].classList.add('active');
+  // Update stepper circles
+  var stpIds=['stp1','stp2','stp3','stp4'];
+  stpIds.forEach(function(sid,i){
+    var sEl=document.getElementById(sid);
+    if(!sEl)return;
+    sEl.classList.remove('active','done');
+    var circle=sEl.querySelector('.step-c');
+    if(i<idx){sEl.classList.add('done');circle.textContent='\u2713';}
+    else if(i===idx){sEl.classList.add('active');circle.textContent=i+1;}
+    else{circle.textContent=i+1;}
+  });
+  // Update connector lines
+  var lines=card.querySelectorAll('.step-ln');
+  lines.forEach(function(ln,i){
+    ln.classList.toggle('done',i<idx);
+  });
+}
+
+// MOVIMIENTO PANEL
+function toggleMov(){
+  var p=document.getElementById('movPanel');
+  p.classList.toggle('open');
+}
+
+// MOVIMIENTO SUB-CAMPOS
+function showMovSub(){
+  var val=document.getElementById('selMov').value;
+  var subs=['promo','sal','plaza','area'];
+  subs.forEach(function(s){
+    var el=document.getElementById('sub-'+s);
+    if(el)el.style.display=val===s?'grid':'none';
+  });
+}
+</script>
+</body>
+</html>
